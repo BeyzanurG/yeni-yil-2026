@@ -1,0 +1,197 @@
+﻿@page
+@{
+    Layout = null;
+    // C# tarafında mesajları tanımlıyoruz
+    var mesajlarListesi = new List<string>
+    {
+        "Bu yıl sana sağlık ve mutluluk getirsin ✨",
+        "Yeni yılda başarıların katlanarak artsın 🚀",
+        "2026 senin için huzur dolu olsun 🌸",
+        "Hayallerin gerçek olsun, yüzün hep gülsün 😊",
+        "Sevdiklerinle dolu dolu bir yıl olsun 🎁",
+        "Yeni başlangıçların cesaret ve huzur getirsin 🌟",
+        "Yeni başlangıçların cesaret ve huzur getirsin 🌟",
+        "Yeni yılda bolca kahkaha ve neşe seninle olsun 😂",
+        "2026'da her günün bir öncekinden daha güzel geçsin 🌈",
+        "Kendine inan, harika şeyler başaracaksın 💪",
+        "Yeni yıl, yeni umutlar ve yeni fırsatlar getirsin 🌅",
+        "yeni yılın sana ilham ve yaratıcılık getirsin 🎨",
+        "yeni yılda sevgi ve dostluk etrafını sarsın ❤️",
+    };
+    };
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <title>Hoşgeldin 2026</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            background: radial-gradient(circle at center, #003366, #000b1a);
+            color: white;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Mesaj Kutusu */
+        .card {
+            z-index: 20;
+            position: relative;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            width: 80%;
+            max-width: 450px;
+        }
+
+        h1 {
+            font-size: 40px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(255,255,255,0.3);
+        }
+
+        #textDisplay {
+            font-size: 22px;
+            font-weight: 600;
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.4;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 15px 35px;
+            background: #FF4136;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 65, 54, 0.4);
+            z-index: 30;
+        }
+
+            button:hover {
+                transform: scale(1.05);
+                background: #FF5248;
+            }
+
+        /* Süslemeler */
+        .decor {
+            position: fixed;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Sağ Üst: Noel Baba */
+        .santa {
+            top: 10px;
+            right: 10px;
+            width: 180px;
+            transform: rotate(-5deg);
+        }
+
+        /* Sol Alt: Ağaç */
+        .tree {
+            bottom: 10px;
+            left: 10px;
+            width: 140px;
+        }
+
+        /* Sağ Alt: Kardan Adam */
+        .snowman {
+            bottom: 10px;
+            right: 20px;
+            width: 110px;
+        }
+
+        /* Kar Efekti */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: white;
+            font-size: 20px;
+            animation: fall linear infinite;
+            z-index: 5;
+        }
+
+        @@keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <img src="https://img.icons8.com/color/240/santa.png" class="decor santa" alt="Noel Baba">
+    <img src="https://img.icons8.com/color/240/christmas-tree.png" class="decor tree" alt="Ağaç">
+    <img src="https://img.icons8.com/color/240/snowman.png" class="decor snowman" alt="Kardan Adam">
+
+    <div class="card">
+        <h1>2026 🎉</h1>
+        <div id="textDisplay">Yükleniyor...</div>
+        <p style="font-size: 14px; opacity: 0.7; margin-top: 20px;">— Beyzanur Gürsesten sana yeni yıl mesajı 💌</p>
+        <button onclick="mesajDegistir()">Mesajı Değiştir ➡</button>
+    </div>
+
+    <script>
+        // C# Listesini güvenli bir şekilde JS dizisine aktarıyoruz
+        const mesajlar = @Html.Raw(Json.Serialize(mesajlarListesi));
+        let sira = 0;
+
+        function mesajDegistir() {
+            const display = document.getElementById("textDisplay");
+
+            // Önce şeffaflaştır (efekt)
+            display.style.opacity = 0;
+
+            setTimeout(() => {
+                display.innerText = mesajlar[sira];
+                display.style.opacity = 1;
+
+                // Sıradaki indexe geç, liste bitince başa dön
+                sira = (sira + 1) % mesajlar.length;
+            }, 200);
+        }
+
+        // Kar yağdırma sistemi
+        function karYagdir() {
+            const snow = document.createElement('div');
+            snow.className = 'snowflake';
+            snow.innerHTML = '❄';
+            snow.style.left = Math.random() * window.innerWidth + 'px';
+            snow.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            snow.style.opacity = Math.random();
+            document.body.appendChild(snow);
+
+            setTimeout(() => snow.remove(), 5000);
+        }
+
+        // Sayfa hazır olduğunda çalışacaklar
+        document.addEventListener("DOMContentLoaded", function() {
+            mesajDegistir(); // İlk mesajı hemen göster
+            setInterval(karYagdir, 150); // Kar yağışını başlat
+        });
+    </script>
+</body>
+</html>
